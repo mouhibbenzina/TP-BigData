@@ -1,28 +1,23 @@
-# TP Big Data · ISET Zaghouan
+﻿# TP Big Data Â· ISET Zaghouan
 
-Travaux pratiques de **Big Data** à l'ISET de Zaghouan.
+Cours, ateliers et TPs Hadoop, MapReduce, Spark, HBase.
 
 ## Contenu
 
-- Hadoop / HDFS
-- MapReduce
-- Spark et traitement de données
+- `atelier/`
+- `cours/`
+- `exercices/`
 
-## Structure
+## Utilisation
 
-```
-seances/
-  seance-01/
-  seance-02/
-projets/
-datasets/
-```
+TÃ©lÃ©chargez le dÃ©pÃ´t (Code > Download ZIP) et consultez les ressources pour votre
+Ã©tude personnelle.
 
-## Contribuer
+## License
 
-- Rangez vos fichiers dans la séance correspondante
-- Pas de clés, mots de passe ou données personnelles
-- Évitez de pousser de gros datasets : utilisez des liens ou des échantillons
-- Ouvrez une Pull Request pour proposer vos travaux
+**Personal use only** - tÃ©lÃ©chargement autorisÃ©, mais pas de copie, de
+redistribution ni de captures d'Ã©cran. Voir [LICENSE.md](LICENSE.md).
 
-Ce dépôt fait partie de l'espace GitHub [ISET-ZAGHOUAN](https://github.com/mouhibbenzina/ISET-ZAGHOUAN).
+---
+
+Fait partie de l'espace [ISET-ZAGHOUAN](https://github.com/mouhibbenzina/ISET-ZAGHOUAN) Â· ISET de Zaghouan, Tunisie.

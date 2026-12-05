@@ -1,0 +1,4 @@
+2012-01-01	09:00	San Jose	Men's Clothing	214.05	Amex
+2012-01-01	09:15	Fort Worth	Women's Clothing	153.57	Visa
+2012-01-01	09:30	San Jose	Women's Clothing	50.25	MasterCard
+2012-01-01	09:45	Fort Worth	Men's Clothing	10.00	Visa

@@ -1,0 +1,81 @@
+========================================================================
+  COMMANDES - TP1 (WordCount + Application) et TP4
+  Depuis : C:\Users\HP-15\Desktop\S1-DSI31\Atelier_Big_Data_Mme_Yossra>
+========================================================================
+
+0) SERVICES
+------------------------------------------------------------------------
+docker exec hadoop-master ./start-hadoop.sh
+docker exec hadoop-master /usr/local/hbase/bin/start-hbase.sh
+docker exec hadoop-master bash -lc 'jps'
+
+
+========================================================================
+  TP1 - PARTIE 1 : WORDCOUNT
+========================================================================
+
+Run and Debug > "WordCount (Part 1)" > F5
+
+type wordcount\target\local-output\part-r-00000
+
+docker cp wordcount\target\wordcount-1.0-SNAPSHOT-jar-with-dependencies.jar hadoop-master:/root/wordcount.jar
+docker exec hadoop-master hdfs dfs -rm -r -f /user/root/output-wc-full
+docker exec hadoop-master bash -lc "hadoop jar /root/wordcount.jar input output-wc-full"
+docker exec hadoop-master hdfs dfs -tail /user/root/output-wc-full/part-r-00000
+docker exec hadoop-master hdfs dfs -cat /user/root/output-wc-full/part-r-00000
+docker exec hadoop-master hdfs dfs -cat /user/root/output-wc-full/part-r-00000 | Out-File -Encoding utf8 resultat_wordcount.txt
+
+
+========================================================================
+  TP1 - PARTIE 2 : APPLICATION
+========================================================================
+
+Run and Debug > "StoreSales (Part 2 - Application)" > F5
+
+type application\target\store-sales-output\part-r-00000
+
+docker cp application\target\store-sales-1.0-SNAPSHOT-jar-with-dependencies.jar hadoop-master:/root/storesales.jar
+docker exec hadoop-master hdfs dfs -rm -r -f /user/root/output-sales
+docker exec hadoop-master bash -lc "hadoop jar /root/storesales.jar input output-sales"
+docker exec hadoop-master hdfs dfs -cat /user/root/output-sales/part-r-00000
+docker exec hadoop-master hdfs dfs -cat /user/root/output-sales/part-r-00000 | Out-File -Encoding utf8 resultat_sales.txt
+
+
+========================================================================
+  TP4 - HBASE + SPARK
+========================================================================
+
+docker exec -it hadoop-master hbase shell
+    list
+    scan 'sales_ledger'
+    scan 'sales_import'
+    count 'sales_ledger'
+    exit
+
+echo "scan 'sales_ledger'" | docker exec -i hadoop-master hbase shell
+
+docker exec hadoop-master bash -lc "cd /root/hbase-spark && spark-submit --class tn.insat.tp4.HbaseSparkProcess --master yarn --deploy-mode client target/hbase-spark-1.jar"
+docker exec hadoop-master bash -lc "cd /root/hbase-spark && spark-submit --class tn.insat.tp4.HbaseSparkProcess --master yarn --deploy-mode client target/hbase-spark-1.jar > /root/tp4_spark_result.txt 2>&1"
+docker cp hadoop-master:/root/tp4_spark_result.txt .\tp4_spark_result.txt
+
+
+========================================================================
+  CORRECTIONS
+========================================================================
+
+FileAlreadyExistsException :
+docker exec hadoop-master hdfs dfs -rm -r -f <chemin>
+
+Connection refused :9000 :
+docker exec hadoop-master ./start-hadoop.sh
+
+ConnectionLoss / NoNode for /hbase/master :
+docker exec hadoop-master /usr/local/hbase/bin/stop-hbase.sh
+docker exec hadoop-master /usr/local/hbase/bin/start-hbase.sh
+
+ClassNotFoundException org.apache.hadoop.* :
+docker exec hadoop-master bash -lc 'grep HBASE_CLASSPATH /usr/local/hbase/conf/hbase-env.sh'
+
+HADOOP_HOME unset :
+$env:HADOOP_HOME='C:\Users\HP-15\Tools\hadoop-3.3.6'
+$env:PATH='C:\Users\HP-15\Tools\hadoop-3.3.6\bin;' + $env:PATH

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice HDFS – Correction (diapos 49 à 52)</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1f2a33; --muted:#5b6770;
+  --line:#d9d5ca; --accent:#1d5f7a; --ok:#2e7d4f; --bad:#b3372f;
+  --b1:#e8890c; --b2:#2757a8; --b3:#7fae1b; --b4:#8a4fa8; --b5:#c4476b;
+  --code:#eceae2;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14191d; --surface:#1c2328; --ink:#e6e9eb; --muted:#9aa5ad; --line:#323c43; --accent:#6fb7d3; --ok:#6cc08a; --bad:#ef8a82; --code:#242d33;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65;font-size:17px}
+main{max-width:860px;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .4rem}
+h2{font-size:1.4rem;margin:2.8rem 0 .8rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+h3{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+.sub{color:var(--muted);margin:0 0 1.5rem}
+.note{background:var(--surface);border-left:4px solid var(--accent);padding:.9rem 1.1rem;margin:1.2rem 0;border-radius:0 6px 6px 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-family:system-ui,sans-serif;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}
+th{background:var(--code)}
+tr.new td{background:rgba(46,125,79,.14)}
+.total td{font-weight:700}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0}
+.node{background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:.6rem .7rem;font-family:system-ui,sans-serif}
+.node h4{margin:0 0 .5rem;font-size:.95rem}
+.node.dead{border-style:dashed;border-color:var(--bad);opacity:.75}
+.node.dead h4{color:var(--bad)}
+.blk{display:block;margin:.25rem 0;padding:.3rem .5rem;border-radius:4px;color:#fff;font-weight:600;font-size:.88rem}
+.blk.n{outline:3px solid var(--ok);outline-offset:1px}
+.b1{background:var(--b1)}.b2{background:var(--b2)}.b3{background:var(--b3);color:#10210a}.b4{background:var(--b4)}.b5{background:var(--b5)}
+.nn{margin-top:.8rem;padding:.6rem .8rem;border:2px solid var(--accent);border-radius:8px;text-align:center;font-family:system-ui,sans-serif;font-size:.92rem}
+.legend{font-family:system-ui,sans-serif;font-size:.88rem;color:var(--muted)}
+code{background:var(--code);padding:.1rem .35rem;border-radius:4px;font-size:.92em}
+.ok{color:var(--ok);font-weight:700}
+nav{font-family:system-ui,sans-serif;font-size:.92rem;margin:1rem 0 0}
+nav a{color:var(--accent);margin-right:1rem}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{body{background:#fff;color:#000}.node,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Exercice HDFS : correction</h1>
+<p class="sub">Big Data, Chapitre 2 Hadoop (diapos 49 à 52). Résolu comme un étudiant débutant.</p>
+
+<nav aria-label="Questions">
+  <a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a>
+</nav>
+
+<h2 id="intro">Ce que je comprends du tableau</h2>
+<p>D'après la diapo 11, HDFS découpe un fichier en blocs de <strong>64 Mo</strong> par défaut. D'après la diapo 14, chaque bloc est <strong>répliqué 3 fois</strong>.</p>
+<ul>
+  <li><strong>F1</strong> a 3 blocs (B1, B2, B3), chacun présent 3 fois.</li>
+  <li><strong>F2</strong> a 2 blocs (B4, B5), chacun présent 3 fois.</li>
+</ul>
+
+<h2 id="q1">Question 1 : taille de chaque fichier</h2>
+<p>Tous les blocs sont pleins (64 Mo) sauf le dernier, qui contient le reste.</p>
+<ul>
+  <li><strong>F1</strong> : B1 = 64 Mo, B2 = 64 Mo, B3 = 24 Mo (donné), soit 64 + 64 + 24 = <strong>152 Mo</strong>.</li>
+  <li><strong>F2</strong> : B4 = 64 Mo, B5 = 10 Mo (donné), soit 64 + 10 = <strong>74 Mo</strong>.</li>
+</ul>
+<div class="note"><strong>Justification :</strong> un bloc ne peut pas dépasser 64 Mo. Si B3 n'en fait que 24, le fichier s'est terminé dans ce bloc, donc les précédents sont pleins.</div>
+
+<h2 id="q2">Question 2 : répartition des blocs sur les DataNodes</h2>
+<div class="nodes">
+  <div class="node"><h4>DN1</h4><span class="blk b1">B1</span><span class="blk b2">B2</span><span class="blk b3">B3</span><span class="blk b4">B4</span></div>
+  <div class="node"><h4>DN2</h4><span class="blk b1">B1</span><span class="blk b2">B2</span><span class="blk b3">B3</span><span class="blk b5">B5</span></div>
+  <div class="node"><h4>DN3</h4><span class="blk b1">B1</span><span class="blk b2">B2</span><span class="blk b3">B3</span></div>
+  <div class="node"><h4>DN4</h4><span class="blk b4">B4</span><span class="blk b5">B5</span></div>
+  <div class="node"><h4>DN5</h4><span class="blk b4">B4</span><span class="blk b5">B5</span></div>
+</div>
+<div class="nn">NameNode (métadonnées) + Standby NameNode</div>
+<p>Vérification : chaque bloc a bien 3 copies.</p>
+<ul>
+  <li>B1 : DN1, DN2, DN3</li>
+  <li>B2 : DN1, DN2, DN3</li>
+  <li>B3 : DN1, DN2, DN3</li>
+  <li>B4 : DN1, DN4, DN5</li>
+  <li>B5 : DN2, DN4, DN5</li>
+</ul>
+
+<h2 id="q3">Question 3 : taille occupée sur chaque nœud</h2>
+<p>J'additionne les tailles des blocs présents sur chaque nœud.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Nœud</th><th>Blocs</th><th>Calcul</th><th>Taille</th></tr></thead>
+<tbody>
+<tr><td>DN1</td><td>B1, B2, B3, B4</td><td>64 + 64 + 24 + 64</td><td><strong>216 Mo</strong></td></tr>
+<tr><td>DN2</td><td>B1, B2, B3, B5</td><td>64 + 64 + 24 + 10</td><td><strong>162 Mo</strong></td></tr>
+<tr><td>DN3</td><td>B1, B2, B3</td><td>64 + 64 + 24</td><td><strong>152 Mo</strong></td></tr>
+<tr><td>DN4</td><td>B4, B5</td><td>64 + 10</td><td><strong>74 Mo</strong></td></tr>
+<tr><td>DN5</td><td>B4, B5</td><td>64 + 10</td><td><strong>74 Mo</strong></td></tr>
+<tr class="total"><td colspan="3">Total</td><td>678 Mo</td></tr>
+</tbody></table></div>
+<p class="ok">Vérification : 216 + 162 + 152 + 74 + 74 = 678 Mo, et 3 × (152 + 74) = 3 × 226 = 678 Mo ✔. On retrouve bien 3 copies de chaque fichier.</p>
+
+<h2 id="q4">Question 4 : réaction de Hadoop si un disque de DataNode tombe en panne</h2>
+<ol>
+  <li>Le <strong>NameNode</strong> détecte que le DataNode ne répond plus (il ne reçoit plus ses signaux de vie).</li>
+  <li>Il consulte ses <strong>métadonnées</strong> et repère les blocs qui n'ont plus que 2 copies.</li>
+  <li>Il <strong>réplique à nouveau</strong> ces blocs sur d'autres DataNodes encore actifs, pour revenir à <strong>3 copies</strong> de chaque bloc.</li>
+</ol>
+<div class="note">Il n'y a <strong>aucune perte de données</strong>, parce que chaque bloc existait déjà sur 2 autres nœuds. C'est la tolérance aux pannes de HDFS.</div>
+
+<h2 id="q5">Question 5 : panne du disque de DN2</h2>
+<p><strong>Blocs touchés :</strong> B1, B2, B3 et B5 (B4 n'est pas sur DN2).</p>
+<p>Un bloc ne peut avoir qu'une seule copie par nœud. Chaque nouvelle copie doit donc aller sur un nœud qui n'a pas déjà ce bloc :</p>
+<ul>
+  <li>B1 (reste sur DN1, DN3) : nouvelle copie sur DN4 ou DN5</li>
+  <li>B2 (reste sur DN1, DN3) : nouvelle copie sur DN4 ou DN5</li>
+  <li>B3 (reste sur DN1, DN3) : nouvelle copie sur DN4 ou DN5</li>
+  <li>B5 (reste sur DN4, DN5) : nouvelle copie sur DN1 ou DN3</li>
+</ul>
+<p>Hadoop choisit les nœuds lui-même. Voici <strong>une répartition possible</strong> : B1 → DN4, B2 → DN5, B3 → DN4, B5 → DN3.</p>
+
+<h3>Nouveau tableau des métadonnées</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Fichier</th><th>Bloc</th><th>Nœud</th><th>Taille</th></tr></thead>
+<tbody>
+<tr><td>F1</td><td>B1</td><td>DN1</td><td></td></tr>
+<tr><td>F1</td><td>B2</td><td>DN3</td><td></td></tr>
+<tr><td>F1</td><td>B3</td><td>DN3</td><td>24 Mo</td></tr>
+<tr><td>F1</td><td>B1</td><td>DN3</td><td></td></tr>
+<tr><td>F1</td><td>B2</td><td>DN1</td><td></td></tr>
+<tr><td>F1</td><td>B3</td><td>DN1</td><td>24 Mo</td></tr>
+<tr class="new"><td>F1</td><td>B1</td><td>DN4 (nouvelle copie)</td><td></td></tr>
+<tr class="new"><td>F1</td><td>B2</td><td>DN5 (nouvelle copie)</td><td></td></tr>
+<tr class="new"><td>F1</td><td>B3</td><td>DN4 (nouvelle copie)</td><td>24 Mo</td></tr>
+<tr><td>F2</td><td>B4</td><td>DN1</td><td></td></tr>
+<tr class="new"><td>F2</td><td>B5</td><td>DN3 (nouvelle copie)</td><td>10 Mo</td></tr>
+<tr><td>F2</td><td>B4</td><td>DN4</td><td></td></tr>
+<tr><td>F2</td><td>B5</td><td>DN5</td><td>10 Mo</td></tr>
+<tr><td>F2</td><td>B4</td><td>DN5</td><td></td></tr>
+<tr><td>F2</td><td>B5</td><td>DN4</td><td>10 Mo</td></tr>
+</tbody></table></div>
+<p class="legend">Les lignes en vert sont les nouvelles copies. Toutes les lignes de DN2 ont disparu. Il reste 15 lignes, soit toujours 3 copies par bloc.</p>
+
+<h3>Nouveau schéma du cluster</h3>
+<div class="nodes">
+  <div class="node"><h4>DN1</h4><span class="blk b1">B1</span><span class="blk b2">B2</span><span class="blk b3">B3</span><span class="blk b4">B4</span></div>
+  <div class="node dead"><h4>DN2 : en panne</h4></div>
+  <div class="node"><h4>DN3</h4><span class="blk b1">B1</span><span class="blk b2">B2</span><span class="blk b3">B3</span><span class="blk b5 n">B5 (ajouté)</span></div>
+  <div class="node"><h4>DN4</h4><span class="blk b4">B4</span><span class="blk b5">B5</span><span class="blk b1 n">B1 (ajouté)</span><span class="blk b3 n">B3 (ajouté)</span></div>
+  <div class="node"><h4>DN5</h4><span class="blk b4">B4</span><span class="blk b5">B5</span><span class="blk b2 n">B2 (ajouté)</span></div>
+</div>
+<div class="nn">NameNode (métadonnées mises à jour) + Standby NameNode</div>
+
+<p>Vérification des 3 copies :</p>
+<ul>
+  <li>B1 : DN1, DN3, DN4</li>
+  <li>B2 : DN1, DN3, DN5</li>
+  <li>B3 : DN1, DN3, DN4</li>
+  <li>B4 : DN1, DN4, DN5</li>
+  <li>B5 : DN3, DN4, DN5</li>
+</ul>
+<div class="note"><strong>Conclusion :</strong> malgré la perte de DN2, les 5 blocs ont toujours 3 copies et aucune donnée n'est perdue.</div>
+</main>
+</body>
+</html>

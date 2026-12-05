@@ -1,0 +1,22 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "interactive",
+    // The Java language server bundled with the extension needs Java 25, so we
+    // keep it on the JDK shipped by the extension. Hadoop 3.3.6 does NOT run on
+    // Java 24+ (Subject.getSubject throws UnsupportedOperationException), hence
+    // JavaSE-17 below is the default runtime used to launch the MapReduce jobs.
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-17",
+            "path": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14",
+            "default": true
+        }
+    ],
+    // Make `java`, `mvn` and winutils.exe / hadoop.dll available to programs
+    // started from the integrated terminal (JDK 17, not the bundled JDK 25).
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14",
+        "HADOOP_HOME": "C:\\Users\\HP-15\\Tools\\hadoop-3.3.6",
+        "PATH": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14\\bin;C:\\Users\\HP-15\\Tools\\hadoop-3.3.6\\bin;${env:PATH}"
+    }
+}

@@ -1,0 +1,89 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MENU - RUN_TP.bat (tout faire)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\RUN_TP.bat",
+      "problemMatcher": [],
+      "presentation": { "focus": true }
+    },
+    {
+      "label": "TP1 - Partie 1 - Build wordcount",
+      "type": "shell",
+      "command": "& \"C:\\Users\\HP-15\\Tools\\apache-maven-3.9.9\\bin\\mvn.cmd\" -o -B clean package",
+      "options": {
+        "cwd": "${workspaceFolder}/wordcount",
+        "env": {
+          "JAVA_HOME": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14"
+        }
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "TP1 - Voir resultat WordCount cluster (page 13)",
+      "type": "shell",
+      "command": "docker exec hadoop-master hdfs dfs -tail /user/root/output-wc-full/part-r-00000",
+      "problemMatcher": [],
+      "presentation": { "focus": true }
+    },
+    {
+      "label": "TP1 - Partie 2 - Build application",
+      "type": "shell",
+      "command": "& \"C:\\Users\\HP-15\\Tools\\apache-maven-3.9.9\\bin\\mvn.cmd\" -o -B clean package",
+      "options": {
+        "cwd": "${workspaceFolder}/application",
+        "env": {
+          "JAVA_HOME": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14"
+        }
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "TP4 - Build hello-hbase",
+      "type": "shell",
+      "command": "& \"C:\\Users\\HP-15\\Tools\\apache-maven-3.9.9\\bin\\mvn.cmd\" -o -B clean package",
+      "options": {
+        "cwd": "${workspaceFolder}/tp4/hello-hbase",
+        "env": {
+          "JAVA_HOME": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14"
+        }
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "TP4 - Build hbase-spark",
+      "type": "shell",
+      "command": "& \"C:\\Users\\HP-15\\Tools\\apache-maven-3.9.9\\bin\\mvn.cmd\" -o -B clean package",
+      "options": {
+        "cwd": "${workspaceFolder}/tp4/hbase-spark",
+        "env": {
+          "JAVA_HOME": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14"
+        }
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "TP4 - Copier le JAR Spark dans le conteneur",
+      "type": "shell",
+      "command": "docker cp \"${workspaceFolder}/tp4/hbase-spark/target/hbase-spark-1.jar\" hadoop-master:/root/hbase-spark/target/hbase-spark-1.jar",
+      "problemMatcher": []
+    },
+    {
+      "label": "TP4 - Lancer le job Spark",
+      "type": "shell",
+      "command": "docker exec hadoop-master sh -c 'cd /root/hbase-spark && spark-submit --class tn.insat.tp4.HbaseSparkProcess --master yarn --deploy-mode client target/hbase-spark-1.jar'",
+      "problemMatcher": []
+    },
+    {
+      "label": "TP4 - Ouvrir le shell HBase",
+      "type": "shell",
+      "command": "docker exec -it hadoop-master hbase shell",
+      "problemMatcher": []
+    }
+  ]
+}

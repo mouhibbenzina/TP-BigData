@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "WordCount (Part 1)",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "mainClass": "hadoop.mapreduce.tp1.WordCount",
+      "projectName": "hadoop.mapreduce-wordcount",
+      "cwd": "${workspaceFolder}/wordcount",
+      "javaExec": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14\\bin\\java.exe",
+      "env": {
+        "HADOOP_HOME": "C:\\Users\\HP-15\\Tools\\hadoop-3.3.6",
+        "PATH": "C:\\Users\\HP-15\\Tools\\hadoop-3.3.6\\bin;${env:PATH}"
+      },
+      "args": [
+        "src/main/resources/input/file.txt",
+        "target/local-output"
+      ]
+    },
+    {
+      "type": "java",
+      "name": "StoreSales (Part 2 - Application)",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "mainClass": "hadoop.mapreduce.tp1.StoreSales",
+      "projectName": "hadoop.mapreduce-store-sales",
+      "cwd": "${workspaceFolder}/application",
+      "javaExec": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14\\bin\\java.exe",
+      "env": {
+        "HADOOP_HOME": "C:\\Users\\HP-15\\Tools\\hadoop-3.3.6",
+        "PATH": "C:\\Users\\HP-15\\Tools\\hadoop-3.3.6\\bin;${env:PATH}"
+      },
+      "args": [
+        "src/main/resources/input/purchases.txt",
+        "target/store-sales-output"
+      ]
+    }
+  ]
+}

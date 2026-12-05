@@ -1,0 +1,23 @@
+-- Exercice 2 (Chapitre 5 - Langages de requetes Hadoop)
+-- 1) Creation de la table Article (delimiteur : tabulation)
+CREATE TABLE Article (
+    Id          INT,
+    Designation STRING,
+    Quantite    INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE;
+
+-- 2) Chargement des donnees depuis le fichier ticketsCasse
+--    (fichier deja present dans HDFS)
+LOAD DATA INPATH 'hdfs://node/ticketsCasse'
+OVERWRITE INTO TABLE Article;
+
+-- Variante si le fichier est sur le systeme de fichiers local :
+-- LOAD DATA LOCAL INPATH './ticketsCasse' OVERWRITE INTO TABLE Article;
+
+-- 3) Total des quantites vendues par article
+SELECT Id, Designation, SUM(Quantite) AS totalVendu
+FROM Article
+GROUP BY Id, Designation;

@@ -1,0 +1,31 @@
+// Exercice 3 (Chapitre 5 - Langages de requetes Hadoop)
+// Table Article : { Id, Designation, Quantite (stock) }
+// Requete : donner les articles dont la quantite en stock est < 10.
+// Donnees d'entree : article.json (une ligne = un enregistrement JSON)
+
+// Etape 1 - Lecture du fichier JSON
+$articles = read("article.json");
+
+// Etape 2 - Filtrage des articles dont le stock est inferieur a 10
+$stockFaible = $articles -> filter($.Quantite < 10);
+
+// Etape 3 - Projection des champs utiles (TRANSFORM)
+$resultat = $stockFaible
+    -> transform({
+        Id:          $.Id,
+        Designation: $.Designation,
+        Quantite:    $.Quantite
+       });
+
+// Etape 4 - Tri (facultatif) et affichage / sauvegarde
+$resultat -> sort by $.Quantite;
+$resultat -> print();
+// $resultat -> write("resultat.json");
+
+// Pipeline complet en une seule expression :
+// read("article.json")
+//   -> filter($.Quantite < 10)
+//   -> transform({Id: $.Id, Designation: $.Designation, Quantite: $.Quantite})
+//   -> print();
+
+// Execution : jaqlshell (ou Eclipse / API Java) -> traduction en jobs MapReduce.

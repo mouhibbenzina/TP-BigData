@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "StoreSales (Part 2 - Application)",
+            "request": "launch",
+            "console": "integratedTerminal",
+            "mainClass": "hadoop.mapreduce.tp1.StoreSales",
+            "cwd": "${workspaceFolder}",
+            "javaExec": "C:\\Users\\HP-15\\.jdks\\jbr-17.0.14\\bin\\java.exe",
+            "env": {
+                "HADOOP_HOME": "C:\\Users\\HP-15\\Tools\\hadoop-3.3.6",
+                "PATH": "C:\\Users\\HP-15\\Tools\\hadoop-3.3.6\\bin;${env:PATH}"
+            },
+            "args": [
+                "src/main/resources/input/purchases.txt",
+                "target/store-sales-output"
+            ]
+        }
+    ]
+}
